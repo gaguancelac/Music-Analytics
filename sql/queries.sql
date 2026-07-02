@@ -39,3 +39,13 @@ SELECT
 FROM tracks
 GROUP BY popularity_tier
 ORDER BY MIN(popularity);
+
+-- 4. Artists with the most tracks (volume leaders)
+SELECT
+    artists,
+    COUNT(*) AS track_count,
+    ROUND(AVG(popularity), 1) AS avg_popularity
+FROM tracks
+GROUP BY artists
+ORDER BY track_count DESC
+LIMIT 15;
